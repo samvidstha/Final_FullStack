@@ -1,0 +1,480 @@
+/* ==================================================
+   GLOBAL RESET & BASE
+================================================== */
+* {
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0f1115;
+    color: #e6e6e6;
+  }
+  
+  /* ==================================================
+     NAVBAR (ALL PAGES)
+  ================================================== */
+  .navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 14px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #151821;
+    border-bottom: 1px solid #1f2230;
+    z-index: 100;
+  }
+  
+  .logo {
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+  
+  .logo span,
+  .accent {
+    color: #6a5cff;
+  }
+  
+  .menu a {
+    margin-left: 18px;
+    text-decoration: none;
+    color: #c7c7c7;
+    font-size: 14px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+  }
+  
+  .menu a:hover {
+    background: #1f2330;
+    color: #ffffff;
+  }
+  
+  /* ==================================================
+     GLOBAL LAYOUT
+  ================================================== */
+  .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 140px 20px 60px;
+  }
+  
+  .container h2 {
+    margin-bottom: 22px;
+    font-size: 26px;
+  }
+  
+  /* ==================================================
+     CARDS & PANELS
+  ================================================== */
+  .card,
+  .form-box,
+  .auth-card {
+    background: linear-gradient(145deg, #151821, #1b1f2e);
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+  }
+  
+  /* ==================================================
+     BUTTONS & LINKS
+  ================================================== */
+  button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  
+  button,
+  .btn-primary {
+    width: 100%;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #6a5cff, #8f84ff);
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+  
+  button:hover,
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(106,92,255,0.45);
+  }
+  
+  .link-btn,
+  .btn-secondary {
+    display: inline-block;
+    padding: 10px 16px;
+    margin-top: 14px;
+    background: #1f2330;
+    color: #e6e6e6;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  
+  .link-btn:hover,
+  .btn-secondary:hover {
+    background: #262b3b;
+  }
+  
+  .btn-ghost {
+    display: block;
+    margin-top: 18px;
+    text-align: center;
+    font-size: 14px;
+    color: #a5a5a5;
+    text-decoration: none;
+  }
+  
+  .btn-ghost:hover {
+    color: #ffffff;
+  }
+  
+  /* ==================================================
+     FORMS
+  ================================================== */
+  input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 14px;
+    background: #1f2330;
+    border: 1px solid #2b3045;
+    color: #ffffff;
+    border-radius: 10px;
+  }
+  
+  input::placeholder {
+    color: #9a9a9a;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: #6a5cff;
+  }
+  
+  /* ==================================================
+     LOGIN PAGE ONLY
+  ================================================== */
+  .login-page .auth-card {
+    max-width: 420px;
+    margin: auto;
+    text-align: center;
+    animation: fadeUp 0.6s ease;
+  }
+  
+  .login-page .auth-card h2 {
+    margin-bottom: 20px;
+  }
+  
+  /* ==================================================
+     REGISTER PAGE ONLY
+  ================================================== */
+  .register-page .container > h2 {
+    text-align: center;
+  }
+  
+  .register-page .form-box {
+    max-width: 420px;
+    margin: auto;
+    text-align: center;
+    animation: fadeUp 0.6s ease;
+  }
+  
+  .register-page .form-box p {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: #bcbcbc;
+  }
+  
+  /* ==================================================
+     ADMIN DASHBOARD TABLE
+  ================================================== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  
+  th {
+    background: #121521;
+    font-size: 13px;
+    font-weight: 600;
+    color: #bdbdbd;
+    padding: 14px 12px;
+    border-bottom: 1px solid #232636;
+    text-align: left;
+  }
+  
+  td {
+    padding: 14px 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #232636;
+  }
+  
+  tr:hover td {
+    background: #171b26;
+  }
+  
+  td:nth-child(4),
+  td:nth-child(5),
+  td:nth-child(6) {
+    text-align: center;
+  }
+  
+  td:last-child {
+    white-space: nowrap;
+  }
+  
+  /* ==================================================
+     HOME – HERO SECTION
+  ================================================== */
+  .hero {
+    padding: 140px 20px 100px;
+  }
+  
+  .hero-box {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    background: linear-gradient(145deg, #151821, #1b1f2e);
+    border-radius: 30px;
+    padding: 70px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
+  
+  .hero-left h1 {
+    font-size: 44px;
+    margin-bottom: 22px;
+    line-height: 1.2;
+  }
+  
+  .hero-left p {
+    color: #bcbcbc;
+    line-height: 1.8;
+    max-width: 520px;
+  }
+  
+  /* ==================================================
+     HERO ILLUSTRATION CARDS
+  ================================================== */
+  .hero-illustration {
+    display: grid;
+    gap: 20px;
+  }
+  
+  .illus-card {
+    background: linear-gradient(145deg, #151821, #1b1f2e);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    transition: transform 0.25s ease;
+  }
+  
+  .illus-card:hover {
+    transform: translateY(-6px);
+  }
+  
+  .illus-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  .illus-card h4 {
+    color: #6a5cff;
+    margin-bottom: 6px;
+  }
+  
+  .illus-card p {
+    font-size: 14px;
+    color: #bcbcbc;
+  }
+  
+  /* ==================================================
+     SECTIONS & FOOTER
+  ================================================== */
+  .section {
+    padding: 90px 20px;
+  }
+  
+  .section.light {
+    background: #151821;
+  }
+  
+  .section.dark {
+    background: #0f1115;
+  }
+  
+  .section-content {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+  }
+  
+  .footer {
+    background: #0b0d12;
+    text-align: center;
+    padding: 25px;
+    color: #888;
+  }
+  
+  /* ==================================================
+     ANIMATIONS
+  ================================================== */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* =====================
+   GET STARTED BUTTON (HOME)
+===================== */
+.get-started-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 34px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #6a5cff, #8f84ff);
+    color: #ffffff;
+    box-shadow: 0 12px 35px rgba(106,92,255,0.35);
+    transition: all 0.25s ease;
+  }
+  
+  /* hover */
+  .get-started-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 45px rgba(106,92,255,0.5);
+  }
+  
+  /* active (click feedback) */
+  .get-started-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 20px rgba(106,92,255,0.35);
+  }
+  
+  /* keyboard accessibility */
+  .get-started-btn:focus {
+    outline: none;
+    box-shadow:
+      0 0 0 3px rgba(106,92,255,0.35),
+      0 12px 35px rgba(106,92,255,0.4);
+  }
+
+/* ===============================
+   LOGIN PAGE – CENTERED FORM
+   (SAFE, DOES NOT AFFECT OTHERS)
+=============================== */
+
+.login-page-wrapper {
+  min-height: calc(100vh - 80px); /* account for navbar */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px;
+}
+
+/* ===============================
+   LOGGED-IN USER LABEL
+=============================== */
+
+.logged-user {
+  color: #fff;
+  margin-left: 30px;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+/* ===== EXISTING STYLES (UNCHANGED) ===== */
+/* your existing CSS stays exactly the same */
+
+/* ===== EXISTING STYLES (UNCHANGED) ===== */
+/* your current CSS stays as-is */
+
+/* ===== Dashboard Stats Card ===== */
+.stats-card {
+  margin: 20px 0 30px;
+  padding: 22px 26px;
+  background: linear-gradient(135deg, #1f1f1f, #262626);
+  border: 1px solid #333;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats-label {
+  font-size: 15px;
+  color: #bcbcbc;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.stats-number {
+  font-size: 34px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.error {
+  margin: 12px 0 18px;
+  padding: 12px 14px;
+  background-color: #2b1a1a;
+  border: 1px solid #ff4d4d;
+  border-left: 4px solid #ff4d4d;
+  color: #ffb3b3;
+  font-size: 14px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.error::before {
+
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+
+/* SUCCESS MESSAGE */
+.success {
+  margin: 12px 0 18px;
+  padding: 12px 14px;
+  background-color: #1e2b1e;
+  border: 1px solid #4caf50;
+  border-left: 4px solid #4caf50;
+  color: #b6f2b6;
+  font-size: 14px;
+  border-radius: 4px;
+  position: relative;
+}
+
+.success::before {
+
+  font-weight: bold;
+  margin-right: 4px;
+}
